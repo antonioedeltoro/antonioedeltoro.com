@@ -125,7 +125,11 @@
     // ── Theme ──
     var modeBtn = document.getElementById('mode-btn');
     function modeIcon() {
-      modeBtn.replaceChildren(icon(root.classList.contains('dark') ? 'ti-sun' : 'ti-moon'));
+      var dark = root.classList.contains('dark'), es = root.classList.contains('lang-es');
+      modeBtn.replaceChildren(icon(dark ? 'ti-sun' : 'ti-moon'));
+      modeBtn.setAttribute('aria-label', dark
+        ? (es ? 'Cambiar a modo claro' : 'Switch to light mode')
+        : (es ? 'Cambiar a modo oscuro' : 'Switch to dark mode'));
     }
     modeIcon();
     modeBtn.addEventListener('click', function () {
@@ -152,6 +156,9 @@
       root.setAttribute('lang', es ? 'es' : 'en');
       i18nPh.forEach(function (el) { el.placeholder = es ? el.dataset.esPh : el.dataset.enPh; });
       if (langLabel) langLabel.textContent = es ? 'EN' : 'ES';
+      var lb = document.getElementById('lang-btn');
+      if (lb) lb.setAttribute('aria-label', es ? 'Switch to English' : 'Cambiar a español');
+      modeIcon();
     }
     applyLang(root.classList.contains('lang-es')); // head script already set the class from saved pref / browser
     document.getElementById('lang-btn').addEventListener('click', function () {

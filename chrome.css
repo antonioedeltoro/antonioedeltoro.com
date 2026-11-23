@@ -6,7 +6,9 @@
    ============================================================ */
 
 /* Stop iOS Safari from enlarging text in landscape */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+/* Tell the browser which theme is active so Safari's toolbar/status bar, scrollbars and form controls match the toggle, not the OS setting */
+html.dark { color-scheme: dark; }
 
 /* Language visibility - only ever hide the inactive language */
 html:not(.lang-es) [data-l="es"] { display: none; }
@@ -30,8 +32,9 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* No backdrop-filter: the background is opaque, so the blur did nothing visible,
+     and on iOS Safari it moves the sticky nav onto its own GPU layer while scrolling,
+     which drops the buttons' thin borders. */
   transition: background 0.3s;
 }
 .nav-logo {
@@ -64,47 +67,63 @@ nav {
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .mode-btn {
   background: none;
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 8px;
   width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
-  color: var(--text3);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--text2);
   font-size: 17px;
   transition: color 0.2s, border-color 0.2s, transform 0.1s;
 }
-.mode-btn:hover { color: var(--text); border-color: var(--text3); }
 .lang-btn {
   background: none;
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 8px;
   height: 34px;
   padding: 0 11px;
   display: flex; align-items: center; gap: 5px;
   cursor: pointer;
-  color: var(--text3);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--text2);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.03em;
   transition: color 0.2s, border-color 0.2s, transform 0.1s;
 }
-.lang-btn:hover { color: var(--text); border-color: var(--text3); }
 .lang-btn i { font-size: 16px; }
 .hamburger {
   display: none;
   background: none;
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 8px;
   width: 34px; height: 34px;
   align-items: center; justify-content: center;
   cursor: pointer;
-  color: var(--text3);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--text2);
   font-size: 20px;
   transition: color 0.2s;
 }
-.hamburger:hover { color: var(--text); }
 .nav-links a:active { transform: scale(0.92); }
 .mode-btn:active, .lang-btn:active, .hamburger:active { transform: scale(0.88); }
+@media (hover: hover) {
+  .mode-btn:hover, .lang-btn:hover, .hamburger:hover { color: var(--text); border-color: var(--text3); }
+}
+/* Keyboard focus ring only; taps and clicks get no lingering outline */
+.mode-btn:focus, .lang-btn:focus, .hamburger:focus { outline: none; }
+.mode-btn:focus-visible, .lang-btn:focus-visible, .hamburger:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+/* 44px touch target without changing the visual size */
+.mode-btn::before, .lang-btn::before, .hamburger::before {
+  content: ""; position: absolute; inset: -5px;
+}
 
 /* ── MOBILE MENU ── */
 .mobile-menu {
