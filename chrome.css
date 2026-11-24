@@ -17,6 +17,18 @@ html.lang-es [data-l="en"] { display: none; }
    parent (flex buttons, headings) lays out exactly as with a single language */
 .t { display: contents; }
 
+/* Side gutters that also clear the camera and rounded corners when a phone
+   is on its side (iPhone Duo puts its camera on the long edge). With
+   viewport-fit=cover the page runs edge to edge, so every full-width bar
+   and content column pads with these instead of a fixed number. */
+:root {
+  --gutter: 40px;
+  --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --pad-b: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 720px) { :root { --gutter: 20px; } }
+
 /* Reserve nav height before chrome.js injects, to avoid layout shift */
 #site-nav { display: block; min-height: 56px; }
 
@@ -27,7 +39,7 @@ nav {
   z-index: 100;
   background: var(--bg2);
   border-bottom: 0.5px solid var(--border);
-  padding: 0 40px;
+  padding: 0 var(--pad-r) 0 var(--pad-l);
   height: 56px;
   display: flex;
   align-items: center;
@@ -134,11 +146,12 @@ nav {
   right: 0;
   z-index: 99;
   max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - 56px);
   overflow-y: auto;
   flex-direction: column;
   background: var(--bg2);
   border-bottom: 0.5px solid var(--border);
-  padding: 8px 20px 16px;
+  padding: 8px var(--pad-r) calc(16px + var(--pad-b)) var(--pad-l);
 }
 .mobile-menu.open { display: flex; }
 .mobile-menu a {
@@ -169,7 +182,7 @@ nav {
 .site-footer-inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 28px 40px;
+  padding: 28px var(--pad-r) calc(28px + var(--pad-b)) var(--pad-l);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -214,9 +227,13 @@ nav {
   .nav-links { display: none; }
   .hamburger { display: flex; }
 }
+/* If the window grows past the menu breakpoint while the menu is open
+   (unfolding a foldable, rotating a tablet), don't leave it stranded */
+@media (min-width: 961px) {
+  .mobile-menu.open { display: none; }
+}
 @media (max-width: 720px) {
-  nav { padding: 0 20px; }
-  .site-footer-inner { flex-direction: column; text-align: center; padding: 28px 20px; }
+  .site-footer-inner { flex-direction: column; text-align: center; }
   .site-footer-inner > div { justify-content: center; }
   .footer-social { flex-wrap: wrap; }
 }

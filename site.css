@@ -45,6 +45,7 @@
     line-height: 1.6;
     transition: background 0.3s, color 0.3s;
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
   /* ── NOISE TEXTURE ── */
@@ -61,7 +62,7 @@
   /* ── AVAILABILITY BAR ── */
   .avail-bar {
     background: var(--orange);
-    padding: 7px 24px;
+    padding: 7px max(24px, env(safe-area-inset-right, 0px)) 7px max(24px, env(safe-area-inset-left, 0px));
     display: flex;
     align-items: center;
     gap: 8px;
@@ -76,6 +77,7 @@
   }
   .avail-dot {
     width: 6px; height: 6px;
+    flex-shrink: 0; /* keep it round when the message wraps on narrow phones */
     border-radius: 50%;
     background: rgba(255,255,255,0.7);
     animation: pulse 2s ease-in-out infinite;
@@ -85,7 +87,7 @@
   }
 
   /* ── LAYOUT ── */
-  .container { max-width: 960px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 var(--pad-r) 0 var(--pad-l); position: relative; z-index: 1; }
 
   /* ── HERO ── */
   .hero {
@@ -221,6 +223,29 @@
     .section-header { margin-bottom: 20px; }
   }
 
+  /* Short, wide screens (iPhone Duo open, tablets on their side): the
+     two-column hero stays, but shrinks so the portrait and the buttons
+     fit above the fold instead of the 300px portrait filling the screen */
+  @media (min-width: 861px) and (max-height: 700px) {
+    .hero { padding: 32px 0 40px; }
+    .hero-inner { gap: 44px; }
+    .hero-tag { margin-bottom: 14px; }
+    .hero-sub { line-height: 1.6; }
+    .hero-image-desktop-wrap .hero-image-wrap { width: 230px; height: 230px; }
+    .hero h1 { margin-bottom: 18px; }
+    .hero-sub { margin-bottom: 26px; }
+  }
+  /* Phones on their side, stacked hero: keep the portrait small */
+  @media (max-width: 860px) and (max-height: 500px) {
+    .hero { padding: 32px 0 32px; }
+    .hero-image-mobile-wrap .hero-image-wrap { width: 140px; height: 140px; margin: 16px auto; }
+  }
+  /* iPhone Duo folded is about 382px wide in Safari: tighten the hero buttons
+     so both stay on one line */
+  @media (max-width: 400px) {
+    .hero-actions .btn-primary, .hero-actions .btn-secondary { padding: 12px 18px; }
+  }
+
   @media (max-width: 600px) {
     .hero-text { text-align: center; }
     .hero-tag { justify-content: center; }
@@ -241,7 +266,8 @@
     display: inline-flex; align-items: center; gap: 6px;
     transition: background 0.2s, transform 0.15s;
   }
-  .btn-primary:hover { background: var(--orange-d); transform: translateY(-1px); }
+  .btn-primary:hover { background: var(--orange-d); }
+  @media (hover: hover) { .btn-primary:hover { transform: translateY(-1px); } }
   .btn-secondary {
     background: none;
     color: var(--text);
@@ -255,7 +281,8 @@
     display: inline-flex; align-items: center; gap: 6px;
     transition: background 0.2s, border-color 0.2s, transform 0.15s;
   }
-  .btn-secondary:hover { background: var(--bg2); transform: translateY(-1px); }
+  .btn-secondary:hover { background: var(--bg2); }
+  @media (hover: hover) { .btn-secondary:hover { transform: translateY(-1px); } }
 
   /* ── SECTIONS ── */
   section {
@@ -321,10 +348,12 @@
     flex: 0 0 300px;
     min-width: 0;
   }
-  .project-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(255,95,0,0.08);
+  @media (hover: hover) {
+    .project-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,95,0,0.08);
+    }
   }
   .project-tag {
     font-family: var(--font-mono);
@@ -423,7 +452,7 @@
     transition: border-color 0.2s, transform 0.15s;
     min-width: 0;
   }
-  .cert-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+  @media (hover: hover) { .cert-card:hover { border-color: var(--orange); transform: translateY(-2px); } }
   .cert-card:active { transform: scale(0.97) !important; }
   .cert-groups { display: flex; flex-direction: column; gap: 28px; }
   .cert-group-label {
@@ -589,7 +618,8 @@
     align-self: flex-start;
     transition: background 0.2s, transform 0.15s;
   }
-  .form-submit:hover { background: var(--orange-d); transform: translateY(-1px); }
+  .form-submit:hover { background: var(--orange-d); }
+  @media (hover: hover) { .form-submit:hover { transform: translateY(-1px); } }
 
   /* ── TACTILE FEEDBACK ── */
   .btn-primary:active { transform: translateY(1px) scale(0.97) !important; box-shadow: none !important; }
@@ -614,7 +644,6 @@
   }
 
   @media (max-width: 720px) {
-    .container { padding: 0 20px; }
     section::after, .hero::after { width: calc(100% - 40px); }
     .hero { padding: 48px 0 40px; }
     .about-grid { grid-template-columns: 1fr; gap: 32px; }
