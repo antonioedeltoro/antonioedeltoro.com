@@ -474,7 +474,7 @@
   .st-key { width: 11px; height: 11px; border: 1.5px solid var(--text3); display: inline-block; }
   .st-key.sq { border-radius: 3px; }
   .st-key.ci { border-radius: 50%; }
-  .st-key.hx { border: 0; background: var(--text3); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+  .st-key.oc { border: 0; background: var(--text3); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
   .st-key.open { border-color: var(--blue); border-radius: 3px; }
 
   .st-scroll {
@@ -489,7 +489,7 @@
   }
   .st-tree {
     position: relative;
-    min-width: 720px;
+    min-width: 820px;
     aspect-ratio: 1000 / 800;
   }
   .st-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -521,12 +521,8 @@
 
   .st-node {
     position: absolute;
-    width: 64px;
-    transform: translate(-50%, -32px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
+    width: 84px;
+    transform: translate(-50%, -50%);
     text-decoration: none;
     outline: none;
     z-index: 1;
@@ -534,27 +530,29 @@
   .st-node:hover, .st-node:focus-visible { z-index: 3; }
   .st-face {
     position: relative;
-    width: 64px;
-    height: 64px;
-    display: grid;
-    place-items: center;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     transition: transform 0.15s ease, filter 0.2s ease;
   }
   .st-face::before, .st-face::after { content: ''; position: absolute; }
   .st-face::before { inset: 0; background: var(--bg3); }
   .st-face::after { inset: 2px; background: var(--bg); }
   .st-face > * { position: relative; z-index: 1; }
-  .st-node.sq .st-face::before { border-radius: 16px; }
-  .st-node.sq .st-face::after { border-radius: 14px; }
+  .st-node.sq .st-face::before { border-radius: 20px; }
+  .st-node.sq .st-face::after { border-radius: 18px; }
   .st-node.ci .st-face::before, .st-node.ci .st-face::after { border-radius: 50%; }
-  .st-node.hx .st-face::before, .st-node.hx .st-face::after { clip-path: polygon(25% 2%, 75% 2%, 100% 50%, 75% 98%, 25% 98%, 0 50%); }
-  .st-face img { width: 44px; height: 44px; object-fit: contain; }
-  .st-node.ci .st-face img { width: 40px; height: 40px; }
+  .st-node.oc .st-face::before, .st-node.oc .st-face::after { clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
+  .st-face img { width: 34px; height: 34px; object-fit: contain; }
 
   .st-label {
     font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.2;
+    font-size: 10px;
+    line-height: 1.1;
     white-space: nowrap;
     color: var(--text3);
   }
@@ -584,7 +582,7 @@
   .st-node.s-locked .st-glyph {
     position: relative;
     width: 14px; height: 11px;
-    margin-top: 6px;
+    margin-top: 8px;
     border-radius: 2px;
     background: var(--text3);
   }
