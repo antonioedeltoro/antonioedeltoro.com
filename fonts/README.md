@@ -2,7 +2,7 @@
 
 No third-party font or CDN requests — everything is served from this folder via `../fonts.css`.
 
-- **Syne** (400–700), **DM Mono** (300–500): static Latin subsets from Fontsource. SIL OFL 1.1.
+- **Orbitron** (400–700), **DM Mono** (300–500): static Latin subsets from Fontsource. SIL OFL 1.1.
 - **DM Sans**: variable (weight + optical size) Latin subset from `@fontsource-variable/dm-sans`. SIL OFL 1.1.
 - **Tabler Icons 3.46.0** (MIT): `tabler-icons-subset.woff2` contains only the icons the site uses (~3.5 KB vs ~460 KB full).
 
