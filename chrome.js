@@ -81,7 +81,7 @@
       h('div', { class: 'site-footer-inner' },
         h('span', { class: 'footer-copy' },
           h('span', { class: 'footer-dot' }),
-          h('span', { id: 'yr' }), ' · Antonio del Toro · ',
+          h('span', { id: 'yr' }), ' · Antonio E. del Toro · ',
           h('span', { 'data-l': 'en' }, 'Los Angeles, CA'), h('span', { 'data-l': 'es' }, 'Los Ángeles, CA')
         ),
         h('div', { class: 'footer-social' }, SOCIALS.map(function (s) {
