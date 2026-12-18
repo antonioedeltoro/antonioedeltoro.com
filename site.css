@@ -494,7 +494,6 @@
     --st-n: clamp(48px, 9.5cqw, 84px);
   }
   @media (max-width: 640px) {
-    .st-scroll { margin-inline: -14px; }
     .st-tree { aspect-ratio: 1000 / 1500; --st-n: 54px; }
   }
   .st-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -658,30 +657,30 @@
   }
 
   /* Node positions (viewBox 1000 × 800, matching .st-wires) */
-  .st-aplus { left: 14.00%; top: 15.00%; }
-  .st-netplus { left: 14.00%; top: 32.50%; }
-  .st-linux { left: 14.00%; top: 50.00%; }
-  .st-dataplus { left: 14.00%; top: 67.50%; }
-  .st-itil { left: 32.00%; top: 15.00%; }
-  .st-cios { left: 32.00%; top: 32.50%; }
-  .st-projplus { left: 32.00%; top: 50.00%; }
+  .st-aplus { left: 10.00%; top: 15.00%; }
+  .st-netplus { left: 10.00%; top: 32.50%; }
+  .st-linux { left: 10.00%; top: 50.00%; }
+  .st-dataplus { left: 10.00%; top: 67.50%; }
+  .st-itil { left: 30.00%; top: 15.00%; }
+  .st-cios { left: 30.00%; top: 32.50%; }
+  .st-projplus { left: 30.00%; top: 50.00%; }
   .st-secplus { left: 50.00%; top: 15.00%; }
   .st-csis { left: 50.00%; top: 32.50%; }
   .st-sscp { left: 50.00%; top: 50.00%; }
   .st-ccsp { left: 50.00%; top: 67.50%; }
-  .st-cysa { left: 68.00%; top: 32.50%; }
-  .st-csap { left: 68.00%; top: 50.00%; }
-  .st-pentest { left: 86.00%; top: 32.50%; }
-  .st-cnvp { left: 86.00%; top: 50.00%; }
-  .st-cnsp { left: 77.00%; top: 67.50%; }
+  .st-cysa { left: 70.00%; top: 32.50%; }
+  .st-csap { left: 70.00%; top: 50.00%; }
+  .st-pentest { left: 90.00%; top: 32.50%; }
+  .st-cnvp { left: 90.00%; top: 50.00%; }
+  .st-cnsp { left: 80.00%; top: 67.50%; }
   .st-secx { left: 50.00%; top: 90.00%; }
-  .st-cism { left: 68.00%; top: 90.00%; }
-  .st-aaism { left: 86.00%; top: 90.00%; }
-  .st-x140 { left: 14.00%; }
-  .st-x320 { left: 32.00%; }
-  .st-x500 { left: 50.00%; }
-  .st-x680 { left: 68.00%; }
-  .st-x860 { left: 86.00%; }
+  .st-cism { left: 70.00%; top: 90.00%; }
+  .st-aaism { left: 90.00%; top: 90.00%; }
+  .st-c100 { left: 10.00%; }
+  .st-c300 { left: 30.00%; }
+  .st-c500 { left: 50.00%; }
+  .st-c700 { left: 70.00%; }
+  .st-c900 { left: 90.00%; }
 
   /* ── EXPERIENCE ── */
   .experience-list { display: flex; flex-direction: column; gap: 0; }
