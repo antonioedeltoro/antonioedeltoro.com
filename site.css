@@ -449,6 +449,8 @@
     margin-bottom: 14px;
   }
   .st-count { display: flex; align-items: baseline; gap: 2px; }
+  .st-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+  .st-count-ms .st-num { color: var(--text3); font-size: 22px; }
   .st-num { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--orange); line-height: 1; }
   .st-of { font-family: var(--font-mono); font-size: 14px; color: var(--text3); }
   .st-cap {
