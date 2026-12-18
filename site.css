@@ -480,6 +480,7 @@
   .st-key.sq, .st-key.ci { background: var(--text3); }
   .st-key.open { border-radius: 3px; }
 
+  #certifications { overflow-x: clip; }
   .st-scroll {
     border: 0.5px solid var(--border);
     border-radius: 16px;
@@ -494,7 +495,9 @@
     --st-n: clamp(48px, 9.5cqw, 84px);
   }
   @media (max-width: 640px) {
-    .st-tree { aspect-ratio: 1000 / 1500; --st-n: 54px; }
+    .st-tree { aspect-ratio: 1000 / 1500; --st-n: 60px; }
+    .st-label { font-size: 8px; }
+    .st-tip { width: min(220px, 62vw); }
   }
   .st-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .st-wires path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
