@@ -658,30 +658,30 @@
   }
 
   /* Node positions (viewBox 1000 × 800, matching .st-wires) */
-  .st-aplus { left: 11.00%; top: 15.00%; }
-  .st-netplus { left: 11.00%; top: 32.50%; }
-  .st-linux { left: 11.00%; top: 50.00%; }
-  .st-dataplus { left: 11.00%; top: 67.50%; }
-  .st-itil { left: 29.00%; top: 15.00%; }
-  .st-cios { left: 29.00%; top: 32.50%; }
-  .st-projplus { left: 29.00%; top: 50.00%; }
-  .st-secplus { left: 47.00%; top: 15.00%; }
-  .st-csis { left: 47.00%; top: 32.50%; }
-  .st-sscp { left: 47.00%; top: 50.00%; }
-  .st-ccsp { left: 47.00%; top: 67.50%; }
-  .st-cysa { left: 65.00%; top: 32.50%; }
-  .st-csap { left: 65.00%; top: 50.00%; }
-  .st-pentest { left: 83.00%; top: 32.50%; }
-  .st-cnvp { left: 83.00%; top: 50.00%; }
-  .st-cnsp { left: 74.00%; top: 67.50%; }
-  .st-secx { left: 47.00%; top: 90.00%; }
-  .st-cism { left: 65.00%; top: 90.00%; }
-  .st-aaism { left: 83.00%; top: 90.00%; }
-  .st-x110 { left: 11.00%; }
-  .st-x290 { left: 29.00%; }
-  .st-x470 { left: 47.00%; }
-  .st-x650 { left: 65.00%; }
-  .st-x830 { left: 83.00%; }
+  .st-aplus { left: 14.00%; top: 15.00%; }
+  .st-netplus { left: 14.00%; top: 32.50%; }
+  .st-linux { left: 14.00%; top: 50.00%; }
+  .st-dataplus { left: 14.00%; top: 67.50%; }
+  .st-itil { left: 32.00%; top: 15.00%; }
+  .st-cios { left: 32.00%; top: 32.50%; }
+  .st-projplus { left: 32.00%; top: 50.00%; }
+  .st-secplus { left: 50.00%; top: 15.00%; }
+  .st-csis { left: 50.00%; top: 32.50%; }
+  .st-sscp { left: 50.00%; top: 50.00%; }
+  .st-ccsp { left: 50.00%; top: 67.50%; }
+  .st-cysa { left: 68.00%; top: 32.50%; }
+  .st-csap { left: 68.00%; top: 50.00%; }
+  .st-pentest { left: 86.00%; top: 32.50%; }
+  .st-cnvp { left: 86.00%; top: 50.00%; }
+  .st-cnsp { left: 77.00%; top: 67.50%; }
+  .st-secx { left: 50.00%; top: 90.00%; }
+  .st-cism { left: 68.00%; top: 90.00%; }
+  .st-aaism { left: 86.00%; top: 90.00%; }
+  .st-x140 { left: 14.00%; }
+  .st-x320 { left: 32.00%; }
+  .st-x500 { left: 50.00%; }
+  .st-x680 { left: 68.00%; }
+  .st-x860 { left: 86.00%; }
 
   /* ── EXPERIENCE ── */
   .experience-list { display: flex; flex-direction: column; gap: 0; }
