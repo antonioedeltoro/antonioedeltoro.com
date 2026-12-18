@@ -476,13 +476,11 @@
   .st-key { width: 11px; height: 11px; border: 1.5px solid var(--text3); display: inline-block; }
   .st-key.sq { border-radius: 3px; }
   .st-key.ci { border-radius: 50%; }
-  .st-key.oc { border: 0; background: var(--text3); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-  .st-key.open { border-color: var(--blue); border-radius: 3px; }
+  .st-key.oc { position: relative; border: 0; background: var(--text3); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+  .st-key.oc::after { content: ''; position: absolute; inset: 1.5px; background: var(--bg); clip-path: inherit; }
+  .st-key.open { border-style: dashed; border-radius: 3px; }
 
   .st-scroll {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
     border: 0.5px solid var(--border);
     border-radius: 16px;
     background-color: var(--bg2);
@@ -491,8 +489,13 @@
   }
   .st-tree {
     position: relative;
-    min-width: 820px;
     aspect-ratio: 1000 / 800;
+    container-type: inline-size;
+    --st-n: clamp(48px, 9.5cqw, 84px);
+  }
+  @media (max-width: 640px) {
+    .st-scroll { margin-inline: -14px; }
+    .st-tree { aspect-ratio: 1000 / 1500; --st-n: 54px; }
   }
   .st-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .st-wires path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
@@ -520,10 +523,15 @@
     background: var(--orange);
   }
   .st-zone { left: 2.5%; top: 78.5%; color: var(--text3); font-size: 10px; }
+  @media (max-width: 640px) {
+    .st-class { top: 3%; font-family: var(--font-mono); font-size: 8px; font-weight: 500; letter-spacing: 0.02em; }
+    .st-label { letter-spacing: -0.02em; }
+    .st-zone { font-size: 8px; top: 79%; }
+  }
 
   .st-node {
     position: absolute;
-    width: 84px;
+    width: var(--st-n);
     transform: translate(-50%, -50%);
     text-decoration: none;
     outline: none;
@@ -532,8 +540,8 @@
   .st-node:hover, .st-node:focus-visible { z-index: 3; }
   .st-face {
     position: relative;
-    width: 84px;
-    height: 84px;
+    width: var(--st-n);
+    height: var(--st-n);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -549,11 +557,11 @@
   .st-node.sq .st-face::after { border-radius: 18px; }
   .st-node.ci .st-face::before, .st-node.ci .st-face::after { border-radius: 50%; }
   .st-node.oc .st-face::before, .st-node.oc .st-face::after { clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
-  .st-face img { width: 34px; height: 34px; object-fit: contain; }
+  .st-face img { width: calc(var(--st-n) * 0.4); height: calc(var(--st-n) * 0.4); object-fit: contain; }
 
   .st-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: clamp(7.5px, 1.2cqw, 10px);
     line-height: 1.1;
     white-space: nowrap;
     color: var(--text3);
@@ -626,9 +634,11 @@
   .st-tip.left { left: -8px; transform: translateY(4px); }
   .st-tip.right { left: auto; right: -8px; transform: translateY(4px); }
   .st-tip.below.left, .st-tip.below.right { transform: translateY(-4px); }
-  .st-node:hover .st-tip, .st-node:focus-visible .st-tip { opacity: 1; transform: translate(-50%, 0); }
-  .st-node:hover .st-tip.left, .st-node:focus-visible .st-tip.left,
-  .st-node:hover .st-tip.right, .st-node:focus-visible .st-tip.right { transform: none; }
+  .st-node:hover .st-tip, .st-node:focus-visible .st-tip, .st-node.is-open .st-tip { opacity: 1; transform: translate(-50%, 0); }
+  .st-node:hover .st-tip.left, .st-node:focus-visible .st-tip.left, .st-node.is-open .st-tip.left,
+  .st-node:hover .st-tip.right, .st-node:focus-visible .st-tip.right, .st-node.is-open .st-tip.right { transform: none; }
+  .st-node.is-open { z-index: 3; }
+  @media (hover: none) { .st-node { -webkit-tap-highlight-color: transparent; } }
   .st-tip-meta, .st-tip-state, .st-tip-stack {
     font-family: var(--font-mono);
     font-size: 10px;
@@ -639,19 +649,10 @@
   .st-tip-name { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--text); }
   .st-tip-stack { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--text2); }
   .st-node.s-earned .st-tip-state { color: var(--orange); }
+  .st-tip-tap { display: none; font-family: var(--font-mono); font-size: 10px; color: var(--blue); }
+  @media (hover: none) { .st-tip-tap { display: block; } }
   .st-node.s-open .st-tip-state { color: var(--blue); }
 
-  .st-hint {
-    display: none;
-    margin-top: 8px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text3);
-    text-align: right;
-  }
-  @media (max-width: 760px) { .st-hint { display: block; } }
   @media (prefers-reduced-motion: reduce) {
     .st-face, .st-tip { transition: none; }
   }
