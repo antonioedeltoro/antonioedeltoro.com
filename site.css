@@ -476,9 +476,9 @@
   .st-key { width: 11px; height: 11px; border: 1.5px solid var(--text3); display: inline-block; }
   .st-key.sq { border-radius: 3px; }
   .st-key.ci { border-radius: 50%; }
-  .st-key.oc { position: relative; border: 0; background: var(--text3); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-  .st-key.oc::after { content: ''; position: absolute; inset: 1.5px; background: var(--bg); clip-path: inherit; }
-  .st-key.open { border-style: dashed; border-radius: 3px; }
+  .st-key.oc { border: 0; background: var(--text3); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+  .st-key.sq, .st-key.ci { background: var(--text3); }
+  .st-key.open { border-radius: 3px; }
 
   .st-scroll {
     border: 0.5px solid var(--border);
