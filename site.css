@@ -634,9 +634,11 @@
   .st-tip.left { left: -8px; transform: translateY(4px); }
   .st-tip.right { left: auto; right: -8px; transform: translateY(4px); }
   .st-tip.below.left, .st-tip.below.right { transform: translateY(-4px); }
-  .st-node:hover .st-tip, .st-node:focus-visible .st-tip { opacity: 1; transform: translate(-50%, 0); }
-  .st-node:hover .st-tip.left, .st-node:focus-visible .st-tip.left,
-  .st-node:hover .st-tip.right, .st-node:focus-visible .st-tip.right { transform: none; }
+  .st-node:hover .st-tip, .st-node:focus-visible .st-tip, .st-node.is-open .st-tip { opacity: 1; transform: translate(-50%, 0); }
+  .st-node:hover .st-tip.left, .st-node:focus-visible .st-tip.left, .st-node.is-open .st-tip.left,
+  .st-node:hover .st-tip.right, .st-node:focus-visible .st-tip.right, .st-node.is-open .st-tip.right { transform: none; }
+  .st-node.is-open { z-index: 3; }
+  @media (hover: none) { .st-node { -webkit-tap-highlight-color: transparent; } }
   .st-tip-meta, .st-tip-state, .st-tip-stack {
     font-family: var(--font-mono);
     font-size: 10px;
@@ -647,6 +649,8 @@
   .st-tip-name { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--text); }
   .st-tip-stack { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--text2); }
   .st-node.s-earned .st-tip-state { color: var(--orange); }
+  .st-tip-tap { display: none; font-family: var(--font-mono); font-size: 10px; color: var(--blue); }
+  @media (hover: none) { .st-tip-tap { display: block; } }
   .st-node.s-open .st-tip-state { color: var(--blue); }
 
   @media (prefers-reduced-motion: reduce) {
