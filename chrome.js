@@ -131,20 +131,11 @@
         ? (es ? 'Cambiar a modo claro' : 'Switch to light mode')
         : (es ? 'Cambiar a modo oscuro' : 'Switch to dark mode'));
     }
-    // Safari tints its toolbar from <meta name="theme-color">. The HTML ships a
-    // light and a dark value keyed to the system setting; once the visitor picks
-    // a theme with the toggle, point both at that theme's color so they match.
-    var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-    function themeColor() {
-      var c = root.classList.contains('dark') ? '#FF5F00' : '#F8F7F4';
-      themeMetas.forEach(function (m) { m.content = c; });
-    }
     modeIcon();
     modeBtn.addEventListener('click', function () {
       var dark = root.classList.toggle('dark');
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
       modeIcon();
-      themeColor();
     });
     try {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
