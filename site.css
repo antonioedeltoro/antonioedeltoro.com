@@ -433,11 +433,6 @@
     border-radius: 6px;
     font-family: var(--font-mono);
   }
-  .skill-tag.highlight {
-    background: var(--blue-t);
-    border-color: var(--blue);
-    color: var(--blue);
-  }
 
   /* ── CERTIFICATIONS: SKILL TREE ── */
   .st-hud {
