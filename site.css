@@ -837,4 +837,5 @@
 
   /* moved from inline style attributes */
   .credential-link { color: var(--blue); text-decoration: none; }
+  .credential-link:hover { text-decoration: underline; }
   .contact-intro { font-size: 15px; color: var(--text2); margin-bottom: 32px; max-width: 480px; line-height: 1.75; }
